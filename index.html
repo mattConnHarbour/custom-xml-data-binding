@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit checklist binding demo</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #152339; background: #f3f6fb; }
+  body { margin: 0; }
+  main { max-width: 1350px; margin: 28px auto; padding: 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px 20px; align-items: start; }
+  header { grid-column: 1 / -1; }
+  .document-panel { grid-column: 1; grid-row: 2; padding: 8px; min-width: 0; }
+  .binding-panel { grid-column: 2; grid-row: 2; min-width: 0; }
+  @media (max-width: 850px) {
+    main { display: block; }
+    .binding-panel .binding-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  h1 { margin: 4px 0 16px; font-size: clamp(26px, 5vw, 42px); letter-spacing: -.035em; }
+  .panel { padding: 18px; background: white; border: 1px solid #dce4f0; border-radius: 12px; margin-bottom: 18px; }
+  .binding-panel { position: sticky; top: 16px; z-index: 10; box-shadow: 0 7px 16px #15233914; }
+  .binding-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 12px; }
+  .binding-fields label { margin: 0; font-size: 13px; }
+  .binding-fields input { display: block; box-sizing: border-box; width: 100%; padding: 6px 9px; margin-top: 4px; border: 1px solid #b9cae1; border-radius: 6px; }
+  .binding-panel h2 { margin: 12px 0 6px; font-size: 16px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .actions { margin-top: 12px; }
+  button, input { font: inherit; }
+  button { padding: 7px 12px; border: 1px solid #b9cae1; border-radius: 7px; color: #193761; background: #fff; cursor: pointer; }
+  button.primary { color: white; background: #193761; border-color: #193761; }
+  button:disabled { opacity: .5; cursor: default; }
+  textarea { box-sizing: border-box; width: 100%; min-height: 64px; padding: 8px; border: 1px solid #b9cae1; border-radius: 6px; font: 14px/1.5 ui-monospace, monospace; }
+  label { display: block; font-weight: 600; margin: 14px 0 5px; }
+  #status { margin: 12px 0 0; color: #466086; }
+  #editor { overflow: auto; min-height: 250px; }
+</style>
+<main>
+  <header>
+    <h1>Audit checklist binding demo</h1>
+  </header>
+  <section class="panel binding-panel" aria-label="XML binding controls">
+    <h2>Update linked values</h2>
+    <div class="binding-fields">
+      <label>Audit period · all 100 rows<input data-xml-name="period" type="text" disabled></label>
+      <label>Access status · 20 rows<input data-xml-name="access" type="text" disabled></label>
+      <label>Logging status · 20 rows<input data-xml-name="logging" type="text" disabled></label>
+      <label>Backups status · 20 rows<input data-xml-name="backups" type="text" disabled></label>
+      <label>Change Management status · 20 rows<input data-xml-name="changes" type="text" disabled></label>
+      <label>Vendor Review status · 20 rows<input data-xml-name="vendors" type="text" disabled></label>
+    </div>
+    <div class="row actions">
+      <button class="primary" id="applyShared" disabled>Apply changes</button>
+    </div>
+    <details class="actions"><summary>Inspect stored XML</summary>
+    <label for="xml">Stored XML</label>
+    <textarea id="xml" spellcheck="false" disabled></textarea>
+    <div class="row actions">
+      <button class="primary" id="apply" disabled>Apply XML and refresh fields</button>
+      <button id="read" disabled>Read stored XML</button>
+    </div>
+    </details>
+    <p id="status" role="status">Loading the sample checklist…</p>
+  </section>
+  <section class="panel document-panel" aria-label="Document editor"><div id="editor"></div></section>
+</main>
+<script type="module" src="./main.js"></script>
+</html>
